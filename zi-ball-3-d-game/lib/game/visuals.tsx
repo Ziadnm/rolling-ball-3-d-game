@@ -255,6 +255,7 @@ function Scene({ worldId, level, skinId, handlers, steerRef, controlRef }: Scene
   return (
     <>
       <fog attach="fog" args={[theme.fog, ATMOSPHERE[worldId].fogNear, ATMOSPHERE[worldId].fogFar]} />
+      <ambientLight color="#fff6df" intensity={0.18} />
       <hemisphereLight args={[theme.skyTop, ATMOSPHERE[worldId].ground, ATMOSPHERE[worldId].ambient]} />
       <directionalLight color={theme.sun} intensity={ATMOSPHERE[worldId].sunIntensity} position={ATMOSPHERE[worldId].sunPosition} />
       <SkyDome top={theme.skyTop} bottom={theme.skyBottom} followRef={ballGroup} />
@@ -384,7 +385,7 @@ function TrackMesh({ track, theme }: { track: Track; theme: WorldTheme }) {
 
   return (
     <mesh geometry={geometry} frustumCulled={false}>
-      <meshStandardMaterial vertexColors side={THREE.DoubleSide} roughness={0.85} />
+      <meshStandardMaterial vertexColors side={THREE.DoubleSide} metalness={0.04} roughness={0.68} />
     </mesh>
   )
 }
@@ -421,7 +422,7 @@ function Obstacles({ world }: { world: ReturnType<typeof createPhysicsWorld> }) 
       {track.obstacles.map((o) => (
         <mesh key={o.id}>
           <boxGeometry args={[o.halfW * 2, o.height, o.halfD * 2]} />
-          <meshStandardMaterial color={OBSTACLE_COLOR[o.kind]} roughness={0.55} />
+          <meshStandardMaterial color={OBSTACLE_COLOR[o.kind]} emissive={OBSTACLE_COLOR[o.kind]} emissiveIntensity={0.06} roughness={0.5} />
         </mesh>
       ))}
     </group>
@@ -454,7 +455,7 @@ function Posts({ track, color }: { track: Track; color: string }) {
   return (
     <instancedMesh ref={ref} args={[undefined as never, undefined as never, matrices.length]} frustumCulled={false}>
       <boxGeometry args={[0.2, 0.6, 0.2]} />
-      <meshStandardMaterial color={color} roughness={0.6} />
+      <meshStandardMaterial color={color} metalness={0.12} roughness={0.48} />
     </instancedMesh>
   )
 }
@@ -546,7 +547,7 @@ function Gate({ track, z, color, checker = false }: { track: Track; z: number; c
       {[-1, 1].map((side) => (
         <mesh key={side} position={[side * (pose.halfWidth + 0.4), 1.4, 0]}>
           <boxGeometry args={[0.25, 2.8, 0.25]} />
-          <meshStandardMaterial color="#3b3b45" roughness={0.6} />
+          <meshStandardMaterial color="#3b3b45" metalness={0.18} roughness={0.42} />
         </mesh>
       ))}
       <mesh position={[0, 2.7, 0]}>
@@ -555,7 +556,7 @@ function Gate({ track, z, color, checker = false }: { track: Track; z: number; c
           color={checker ? "#ffffff" : color}
           map={texture ?? undefined}
           emissive={checker ? "#000000" : color}
-          emissiveIntensity={checker ? 0 : 0.5}
+          emissiveIntensity={checker ? 0 : 0.65}
         />
       </mesh>
     </group>

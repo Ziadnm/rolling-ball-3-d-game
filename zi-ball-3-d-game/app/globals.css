@@ -157,7 +157,176 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html,
+  body {
+    min-height: 100%;
+    overflow: hidden;
+  }
   body {
     @apply bg-background text-foreground;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    -webkit-touch-callout: none;
+  }
+}
+
+.hud-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(70, 102, 130, 0.96), rgba(28, 52, 77, 0.96));
+  padding: 0.28rem 0.85rem;
+  color: white;
+  font-size: 1.08rem;
+  font-weight: 900;
+  line-height: 1.4;
+  box-shadow: 0 3px 0 rgba(16, 42, 68, 0.45), 0 5px 14px rgba(6, 41, 74, 0.22);
+  text-shadow: 0 2px 1px rgba(0, 0, 0, 0.35);
+}
+
+.game-shell {
+  isolation: isolate;
+  background-color: #69bce9;
+}
+
+.game-hud {
+  z-index: 10;
+  padding-inline: max(0.75rem, env(safe-area-inset-left));
+}
+
+.hud-level-title {
+  letter-spacing: 0.045em;
+  text-shadow: 0 3px 0 rgba(20, 53, 82, 0.58), 0 5px 10px rgba(0, 0, 0, 0.22);
+}
+
+.hud-progress-track {
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(180deg, #1b3853, #304d67);
+  box-shadow: 0 3px 0 rgba(16, 42, 68, 0.5), inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hud-progress-fill {
+  position: relative;
+  min-width: 0.25rem;
+  background: linear-gradient(180deg, #ffe878, #f5a51c) !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.58), 0 0 10px rgba(255, 213, 70, 0.7);
+  transition: width 180ms ease-out;
+}
+
+.hud-progress-fill::after {
+  position: absolute;
+  inset: 3px 8px auto 8px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  content: "";
+}
+
+.hud-icon-button {
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 3px 0 rgba(16, 42, 68, 0.38), 0 6px 12px rgba(8, 40, 72, 0.24);
+}
+
+.checkpoint-toast {
+  z-index: 12;
+  border: 3px solid white;
+  background: linear-gradient(180deg, #fff2a2, #f6ae2d) !important;
+  box-shadow: 0 4px 0 rgba(120, 70, 18, 0.38), 0 10px 22px rgba(30, 63, 90, 0.35);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.game-overlay {
+  z-index: 20;
+  background: rgba(11, 42, 68, 0.56);
+}
+
+.end-card {
+  border: 4px solid rgba(255, 255, 255, 0.96);
+  background: linear-gradient(180deg, rgba(59, 157, 211, 0.98), rgba(26, 87, 145, 0.98));
+  box-shadow: 0 8px 0 rgba(17, 54, 92, 0.5), 0 18px 34px rgba(0, 34, 68, 0.38);
+}
+
+.end-card-title {
+  color: #fff5a6;
+  text-shadow: 0 3px 0 rgba(21, 63, 97, 0.68), 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.game-action-button {
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 0 rgba(17, 54, 92, 0.38), 0 7px 12px rgba(0, 25, 52, 0.22);
+}
+
+.game-action-button[style*="background-color: rgba"] {
+  background: rgba(10, 48, 83, 0.48) !important;
+}
+
+.menu-screen {
+  background: linear-gradient(180deg, #43a9e7 0%, #2583c5 54%, #14569e 100%);
+  color: white;
+}
+
+.menu-content {
+  position: relative;
+  z-index: 1;
+}
+
+.menu-content::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 8%, rgba(255, 255, 255, 0.24), transparent 27%), linear-gradient(120deg, transparent 38%, rgba(255, 255, 255, 0.08) 38.2%, transparent 38.6%);
+  content: "";
+  pointer-events: none;
+}
+
+.game-title {
+  letter-spacing: -0.045em;
+  color: #fff6c7;
+  text-shadow: 0 4px 0 #236a9b, 0 7px 0 rgba(17, 62, 103, 0.62), 0 10px 18px rgba(10, 53, 93, 0.26);
+}
+
+.world-card {
+  border: 3px solid rgba(255, 255, 255, 0.42);
+  background-color: rgba(82, 171, 224, 0.7) !important;
+  box-shadow: 0 5px 0 rgba(22, 86, 135, 0.46), inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 9px 15px rgba(10, 52, 91, 0.18);
+  backdrop-filter: blur(2px);
+}
+
+.world-card:hover:not(:disabled),
+.world-card:focus-visible {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.menu-secondary-button,
+.menu-primary-button {
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 5px 0 rgba(17, 59, 100, 0.45), 0 10px 18px rgba(8, 48, 83, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+.menu-secondary-button {
+  background: linear-gradient(180deg, #328fd0, #1765ab) !important;
+}
+
+.menu-secondary-button.spin-button {
+  background: linear-gradient(180deg, #ff796c, #d83e50) !important;
+}
+
+.menu-primary-button {
+  background: linear-gradient(180deg, #fff07e, #f5a51c) !important;
+  color: #173e5d !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+@media (min-width: 640px) {
+  .game-hud {
+    padding-inline: 1rem;
+  }
+
+  .hud-chip {
+    font-size: 1.18rem;
   }
 }

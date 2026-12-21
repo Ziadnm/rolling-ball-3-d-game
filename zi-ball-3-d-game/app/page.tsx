@@ -36,8 +36,7 @@ const LEVELS_TO_UNLOCK_NEXT_WORLD = 2
 const FINISH_REWARD_BASE = 20
 const FINISH_REWARD_PER_LEVEL = 5
 
-const chipClass =
-  "flex items-center gap-2 rounded-full bg-slate-900/75 px-4 py-1.5 text-lg font-extrabold text-white shadow-md ring-1 ring-white/20"
+const chipClass = "hud-chip"
 
 export default function Page() {
   const [save, setSave] = useState<PlayerSave>(createDefaultSave)
@@ -209,7 +208,7 @@ export default function Page() {
 
   return (
     <main
-      className="fixed inset-0 touch-none select-none overflow-hidden"
+      className="game-shell fixed inset-0 touch-none select-none overflow-hidden"
       style={{ background: `linear-gradient(to bottom, ${theme.skyTop}, ${theme.skyBottom} 55%, ${theme.fog})` }}
     >
       <GameCanvas
@@ -231,23 +230,23 @@ export default function Page() {
       />
 
       <header
-        className="pointer-events-none absolute inset-x-0 top-0 flex flex-col gap-3 p-3"
+        className="game-hud pointer-events-none absolute inset-x-0 top-0 flex flex-col gap-3 p-3"
         style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
       >
         <div className="flex items-center gap-3">
           <div className="flex flex-1 flex-col items-center gap-1">
-            <p className="text-sm font-extrabold tracking-wide text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.45)] sm:text-base">
+            <p className="hud-level-title text-sm font-extrabold tracking-wide text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.45)] sm:text-base">
               {`LEVEL ${runLevel} \u2013 ${percent}%`}
             </p>
             <div
-              className="h-3 w-full overflow-hidden rounded-full bg-slate-900/80 ring-1 ring-white/25"
+              className="hud-progress-track h-3 w-full overflow-hidden rounded-full ring-1 ring-white/25"
               role="progressbar"
               aria-label="Level progress"
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={percent}
             >
-              <div className="h-full rounded-full" style={{ width: `${percent}%`, backgroundColor: theme.accent }} />
+              <div className="hud-progress-fill h-full rounded-full" style={{ width: `${percent}%`, backgroundColor: theme.accent }} />
             </div>
           </div>
           <MuteButton muted={muted} onToggle={toggleMute} className="pointer-events-auto" />
@@ -255,13 +254,13 @@ export default function Page() {
             type="button"
             onClick={togglePause}
             aria-label="Pause"
-            className="pointer-events-auto flex size-12 shrink-0 items-center justify-center rounded-full bg-blue-500 text-white shadow-lg ring-4 ring-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="hud-icon-button pointer-events-auto flex size-12 shrink-0 items-center justify-center rounded-full bg-blue-500 text-white shadow-lg ring-4 ring-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <Pause className="size-6" fill="currentColor" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="flex flex-col items-start gap-2">
+        <div className="game-stats flex flex-col items-start gap-2">
           <div className={chipClass} aria-label={`Coins ${save.coins}`}>
             <Coins className="size-6 text-yellow-300" aria-hidden="true" />
             <span>{save.coins.toLocaleString()}</span>
@@ -276,7 +275,7 @@ export default function Page() {
       {checkpointToast && (
         <div
           role="status"
-          className="pointer-events-none absolute left-1/2 top-40 -translate-x-1/2 rounded-xl px-5 py-2 text-lg font-black tracking-wider text-slate-900 shadow-xl"
+          className="checkpoint-toast pointer-events-none absolute left-1/2 top-40 -translate-x-1/2 rounded-xl px-5 py-2 text-lg font-black tracking-wider text-slate-900 shadow-xl"
           style={{ backgroundColor: theme.accent }}
         >
           CHECKPOINT
@@ -351,7 +350,7 @@ function MuteButton({ muted, onToggle, className = "" }: { muted: boolean; onTog
       onClick={onToggle}
       aria-pressed={muted}
       aria-label={muted ? "Unmute sound and vibration" : "Mute sound and vibration"}
-      className={`flex size-12 shrink-0 items-center justify-center rounded-full bg-slate-900/75 text-white shadow-lg ring-2 ring-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${className}`}
+      className={`hud-icon-button flex size-12 shrink-0 items-center justify-center rounded-full bg-slate-900/75 text-white shadow-lg ring-2 ring-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${className}`}
     >
       <Icon className="size-6" aria-hidden="true" />
     </button>
@@ -381,13 +380,13 @@ function Overlay({ title, subtitle, children }: { title: string; subtitle?: stri
   return (
     <div
       data-no-steer
-      className="absolute inset-0 flex items-center justify-center bg-slate-950/55 p-6 backdrop-blur-sm"
+      className="game-overlay absolute inset-0 flex items-center justify-center p-6 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={title}
     >
-      <div className="flex w-full max-w-sm flex-col gap-3 rounded-3xl bg-slate-900/90 p-6 text-center text-white shadow-2xl ring-1 ring-white/20">
-        <h2 className="text-balance text-3xl font-black">{title}</h2>
+      <div className="end-card flex w-full max-w-sm flex-col gap-3 rounded-3xl p-6 text-center text-white shadow-2xl ring-1 ring-white/20">
+        <h2 className="end-card-title text-balance text-3xl font-black">{title}</h2>
         {subtitle && <p className="text-pretty text-base leading-relaxed text-white/80">{subtitle}</p>}
         <div className="mt-2 flex flex-col gap-3">{children}</div>
       </div>
@@ -413,7 +412,7 @@ function ActionButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex h-12 items-center justify-center gap-2 rounded-2xl px-4 text-base font-extrabold shadow-md ring-1 ring-white/25 transition-transform active:scale-95 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="game-action-button flex h-12 items-center justify-center gap-2 rounded-2xl px-4 text-base font-extrabold shadow-md ring-1 ring-white/25 transition-transform active:scale-95 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       style={accent ? { backgroundColor: accent, color: "#1b1b24" } : { backgroundColor: "rgba(255,255,255,0.14)", color: "#ffffff" }}
     >
       {icon}
@@ -448,10 +447,9 @@ function MenuScreen({
 
   return (
     <main
-      className="fixed inset-0 overflow-y-auto"
-      style={{ background: `linear-gradient(to bottom, ${theme.skyTop}, ${theme.skyBottom})` }}
+      className="menu-screen fixed inset-0 overflow-y-auto"
     >
-      <div className="mx-auto flex min-h-full w-full max-w-xl flex-col gap-5 p-4 pb-8" style={{ paddingTop: "max(1rem, env(safe-area-inset-top))" }}>
+      <div className="menu-content mx-auto flex min-h-full w-full max-w-xl flex-col gap-5 p-4 pb-8" style={{ paddingTop: "max(1rem, env(safe-area-inset-top))" }}>
         <div className="flex items-center justify-between">
           <div className={chipClass}>
             <Coins className="size-6 text-yellow-300" aria-hidden="true" />
@@ -464,7 +462,7 @@ function MenuScreen({
           </div>
         </div>
 
-        <h1 className="text-balance py-4 text-center text-5xl font-black leading-none tracking-tight text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.25)]">
+        <h1 className="game-title text-balance py-4 text-center text-5xl font-black leading-none tracking-tight text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.25)]">
           Rolling Ball 3D
         </h1>
 
@@ -485,7 +483,7 @@ function MenuScreen({
                     disabled={!unlocked}
                     onClick={() => onSelect(id)}
                     aria-pressed={isSelected}
-                    className="flex h-32 w-full flex-col justify-end gap-1 rounded-2xl p-3 text-left shadow-lg ring-4 transition-transform active:scale-95 disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+                    className="world-card flex h-32 w-full flex-col justify-end gap-1 rounded-2xl p-3 text-left shadow-lg ring-4 transition-transform active:scale-95 disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
                     style={{
                       background: `linear-gradient(135deg, ${w.skyTop}, ${w.trackColor})`,
                       boxShadow: isSelected ? `0 0 0 4px ${w.accent}` : undefined,
@@ -516,7 +514,7 @@ function MenuScreen({
           <button
             type="button"
             onClick={onShop}
-            className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-blue-600 text-base font-black text-white shadow-lg ring-2 ring-white/70 transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+            className="menu-secondary-button flex h-14 items-center justify-center gap-2 rounded-2xl bg-blue-600 text-base font-black text-white shadow-lg ring-2 ring-white/70 transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
           >
             <ShoppingBag className="size-5" aria-hidden="true" />
             Skins shop
@@ -524,7 +522,7 @@ function MenuScreen({
           <button
             type="button"
             onClick={onSpin}
-            className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-rose-500 text-base font-black text-white shadow-lg ring-2 ring-white/70 transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+            className="menu-secondary-button spin-button flex h-14 items-center justify-center gap-2 rounded-2xl bg-rose-500 text-base font-black text-white shadow-lg ring-2 ring-white/70 transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
           >
             <Gift className="size-5" aria-hidden="true" />
             Lucky Spin
@@ -534,7 +532,7 @@ function MenuScreen({
         <button
           type="button"
           onClick={onPlay}
-          className="mt-auto flex h-16 items-center justify-center gap-3 rounded-3xl text-2xl font-black text-slate-900 shadow-xl ring-4 ring-white transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          className="menu-primary-button mt-auto flex h-16 items-center justify-center gap-3 rounded-3xl text-2xl font-black text-slate-900 shadow-xl ring-4 ring-white transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
           style={{ backgroundColor: theme.accent }}
         >
           <Play className="size-7" fill="currentColor" aria-hidden="true" />
