@@ -1,7 +1,7 @@
 "use client"
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
-import { useEffect, useMemo, useRef, type MutableRefObject } from "react"
+import { useEffect, useMemo, useRef, type MutableRefObject, type PointerEvent as ReactPointerEvent } from "react"
 import * as THREE from "three"
 import { SKINS, WORLDS } from "./catalog"
 import { FIXED_DT, createPhysicsWorld, respawn, stepPhysics } from "./physics"
@@ -149,6 +149,47 @@ export function GameCanvas(props: GameCanvasProps) {
           controlRef={props.controlRef}
         />
       </Canvas>
+      <TouchControls steerRef={steerRef} onSteerStart={() => handlers.current.onSteerStart()} />
+    </div>
+  )
+}
+
+function TouchControls({ steerRef, onSteerStart }: { steerRef: MutableRefObject<number>; onSteerStart: () => void }) {
+  const handlePointerDown = (direction: -1 | 1) => (event: ReactPointerEvent<HTMLButtonElement>) => {
+    event.preventDefault()
+    event.currentTarget.setPointerCapture(event.pointerId)
+    steerRef.current = direction
+    onSteerStart()
+  }
+
+  const releaseSteer = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    event.preventDefault()
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
+    steerRef.current = 0
+  }
+
+  return (
+    <div className="mobile-steer-controls" data-no-steer>
+      <button
+        type="button"
+        aria-label="Steer left"
+        className="mobile-steer-button"
+        onPointerDown={handlePointerDown(-1)}
+        onPointerUp={releaseSteer}
+        onPointerCancel={releaseSteer}
+      >
+        <span aria-hidden="true">‹</span>
+      </button>
+      <button
+        type="button"
+        aria-label="Steer right"
+        className="mobile-steer-button"
+        onPointerDown={handlePointerDown(1)}
+        onPointerUp={releaseSteer}
+        onPointerCancel={releaseSteer}
+      >
+        <span aria-hidden="true">›</span>
+      </button>
     </div>
   )
 }

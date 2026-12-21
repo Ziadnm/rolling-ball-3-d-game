@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
-  appId: 'com.rollingball3d.game',
+  appId: 'com.elhoot.rollingball3d',
   appName: 'Rolling Ball 3D',
   webDir: 'out',
   android: {

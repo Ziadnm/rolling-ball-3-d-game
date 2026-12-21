@@ -1,0 +1,24 @@
+{
+  "name": "Rolling Ball 3D",
+  "short_name": "Rolling Ball 3D",
+  "description": "Roll through colorful 3D tracks, collect coins, and clear every world.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2583c5",
+  "theme_color": "#2583c5",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./apple-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
